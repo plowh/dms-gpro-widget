@@ -22,6 +22,7 @@ func main() {
 		if strings.Contains(line, "percentage:") {
 			parts := strings.Fields(line)
 			trimmed = strings.Join(parts, "")
+			trimmed = strings.TrimPrefix(trimmed, "percentage:")
 			break
 		}
 	}
