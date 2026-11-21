@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os/exec"
+	"strings"
 )
 
 func main() {
@@ -14,6 +15,16 @@ func main() {
 		fmt.Println("Battery retrieval error:", err)
 	}
 
-	fmt.Println(string(output))
+	lines := strings.Split(string(output), "\n")
+
+	var trimmed string
+	for _, line := range lines {
+		if strings.Contains(line, "percentage:") {
+			parts := strings.Fields(line)
+			trimmed = strings.Join(parts, "")
+			break
+		}
+	}
+	fmt.Println(string(trimmed))
 
 }
