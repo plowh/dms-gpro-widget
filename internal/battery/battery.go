@@ -6,29 +6,23 @@ import (
 	"strings"
 )
 
-func GetPercentage() (string, error) {
-	command := exec.Command("upower", "-i", "/org/freedesktop/UPower/devices/mouse_hidpp_battery_0")
-
-	output, err := command.Output()
-	if err != nil {
-		return "", fmt.Errorf("batter retrieval error: %w", err)
-	}
-
-	lines := strings.Split(string(output), "\n")
-
-	var trimmed string
-	for _, line := range lines {
+func Parse(output string) (string, error) {
+	for _, line := range strings.Split(output, "\n") {
 		if strings.Contains(line, "percentage:") {
-			parts := strings.Fields(line)
-			trimmed = strings.Join(parts, "")
-			trimmed = strings.TrimPrefix(trimmed, "percentage:")
-			break
+			fields := strings.Fields(line)
+			if len(fields) >= 2 {
+				return fields[1], nil
+			}
 		}
 	}
+	return "", fmt.Errorf("battery percentage not found")
+}
 
-	if trimmed == "" {
-		return "", fmt.Errorf("battery percentage not found")
+func GetPercentage(device string) (string, error) {
+	path := "/org/freedesktop/UPower/devices/" + device
+	out, err := exec.Command("upower", "-i", path).Output()
+	if err != nil {
+		return "", fmt.Errorf("battery retrieval error: %w", err)
 	}
-
-	return trimmed, nil
+	return Parse(string(out))
 }

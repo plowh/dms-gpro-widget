@@ -1,0 +1,11 @@
+{
+    "id": "logitechGPro",
+    "name": "GPro Wireless Battery",
+    "description": "Displays the Logitech G PRO Wireless battery level",
+    "version": "1.0.0",
+    "author": "plowh",
+    "type": "widget",
+    "capabilities": ["dankbar-widget"],
+    "component": "./MouseBattery.qml",
+    "permissions": ["process"]
+}
